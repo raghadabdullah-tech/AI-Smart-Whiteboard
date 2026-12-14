@@ -1,9 +1,6 @@
 
 # AI Smart Whiteboard
 
-Heyyy
-
-I connected our files in main.py.
 
 ## Setup
 
@@ -14,17 +11,40 @@ Open the project in VS Code and run these commands in CMD:
     python -m pip install -r requirements.txt
     python src/main.py
 
-I used Python 3.14.7.
-Press Q to close the camera.
+## Project Structure
 
-## Our Files
+```text
+AI-Smart-Whiteboard-main/
+├── Header/
+│   ├── circle.png
+│   ├── eraser.png
+│   ├── line.png
+│   ├── marker.png
+│   ├── pencil.png
+│   ├── rectangle.png
+│   └── .gitkeep                 # Currently unused
+├── models/
+│   └── hand_landmarker.task     # MediaPipe hand tracking model
+├── outputs/                     # Saved drawings
+│   └── .gitkeep
+├── src/
+│   ├── CanvasTools.py           # Undo, redo, clear, mirror and save
+│   ├── DrawingModule.py         # Freehand, shapes and eraser
+│   ├── HandTrackingModule.py    # Hand detection and gestures
+│   ├── InterfaceModule.py       # Toolbar, status bar and feedback
+│   ├── main.py                  # Entry point
+│   └── make_header.py           # Generates placeholder toolbar images
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+##  Member Contribution
 
 - HandTrackingModule.py — Raghad Abdallah
 - DrawingModule.py — Nourhan Ismail
 - CanvasTools.py — Sedra Albasha
 - InterfaceModule.py — Sedra Alramadan
-- main.py — Connects everything
-- Header — Canva toolbar designs
+
 
 ## Gestures
 
@@ -32,18 +52,14 @@ Press Q to close the camera.
 - Index + middle fingers: Select
 - Closed fist: Pause
 - Open palm for 2 seconds: Clear
-- Pinch: Optional zoom
+
 
 ## Important Notes
 
 - Camera and canvas size: 1280 x 720.
 - Toolbar height: 100 pixels.
 - Colors are in BGR format.
-- Black pixels represent empty canvas areas.
-- Check hand_data and settings in main.py.
-- Keep the existing function names and parameters.
-- Work in your assigned file and test using main.py.
-- Don't upload the .venv folder.
+- Press Q to close the camera.
+- Drawings are saved to `outputs/`..
 
- just let me know what features u r using so we can adjust everything together
 
