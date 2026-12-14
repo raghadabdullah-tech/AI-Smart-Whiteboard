@@ -78,22 +78,6 @@ def main():
             # Member 4: Display interface
             frame = interface.draw(frame, settings)
 
-            cv2.putText(
-                frame,
-                f"FPS: {hand_data['fps']}",
-                (20, 150),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8, (0, 255, 0), 2
-            )
-
-            cv2.putText(
-                frame,
-                f"Gesture: {hand_data['gesture'].upper()}",
-                (20, 190),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8, (0, 255, 255), 2
-            )
-
             cv2.imshow("AI Smart Whiteboard", frame)
 
             if cv2.waitKey(1) & 0xFF == ord('q'):
