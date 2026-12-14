@@ -19,10 +19,10 @@ Press Q to close the camera.
 
 ## Our Files
 
-- HandTrackingModule.py — my part
-- DrawingModule.py — Member 2
-- CanvasTools.py — Member 3
-- InterfaceModule.py — Member 4
+- HandTrackingModule.py — Raghad Abdallah
+- DrawingModule.py — Nourhan Ismail
+- CanvasTools.py — Sedra Albasha
+- InterfaceModule.py — Sedra Alramadan
 - main.py — Connects everything
 - Header — Canva toolbar designs
 
