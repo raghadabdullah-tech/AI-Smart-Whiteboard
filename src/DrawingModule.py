@@ -115,13 +115,18 @@ class DrawingEngine:
         # First point of a new stroke
         if self.prev_x is None:
 
+            if brush_type == "pencil":
+                radius = max(1, size // 4)
+            else:
+                radius = max(1, (size * 3) // 2)
+
             cv2.circle(
                 canvas,
                 (x, y),
-                max(1, size // 2),
+                radius,
                 color,
                 cv2.FILLED
-            )
+                )
 
         else:
 
@@ -142,32 +147,38 @@ class DrawingEngine:
     # for brush types we only have pencil & markers because a highlighter is far too complicated
     # it needs the whole drawing board to be seperated into "layers" for transparency.
 
-    def draw_brush(
-        self, canvas, start, end,
-        color, size, brush_type
-    ):
+    def draw_brush(self, canvas, start, end, color, size, brush_type):
 
         if brush_type == "pencil":
 
-            thickness = size
+            thickness = max(1, size // 2)
+
+            cv2.line(
+                canvas,
+                start,
+                end,
+                color,
+                thickness,
+                cv2.LINE_8
+            )
 
         elif brush_type == "marker":
 
-            thickness = size * 2
+            thickness = size * 3
 
-        else:
+            cv2.line(
+                canvas,
+                start,
+                end,
+                color,
+                thickness,
+                cv2.LINE_AA
+            )
 
-            thickness = size
+            radius = max(1, thickness // 2)
 
-        cv2.line(
-            canvas,
-            start,
-            end,
-            color,
-            thickness,
-            cv2.LINE_AA
-        )
-
+            cv2.circle(canvas, start, radius, color, cv2.FILLED)
+            cv2.circle(canvas, end, radius, color, cv2.FILLED)
 
     def erase(self, canvas, x, y, size):
 
