@@ -230,7 +230,6 @@ class DrawingEngine:
 
         start_x, start_y = self.shape_start
 
-        # Draw rectangle
         if shape == "rectangle":
 
             cv2.rectangle(
@@ -242,7 +241,6 @@ class DrawingEngine:
                 cv2.LINE_AA
             )
 
-        # Draw circle
         elif shape == "circle":
 
             radius = int(
@@ -261,7 +259,6 @@ class DrawingEngine:
                 cv2.LINE_AA
             )
 
-        # Draw straight line
         elif shape == "line":
 
             cv2.line(
